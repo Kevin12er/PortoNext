@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCaseStudy, caseStudies } from "@/data/case-studies";
 import SectionTitle from "@/components/ui/section-title";
-import Icon from "@/components/ui/Icon";
 
 export function generateStaticParams() {
   return caseStudies.map((cs) => ({ id: cs.id }));
@@ -23,10 +22,7 @@ export default async function CaseStudyPage({
   return (
     <section className="mx-auto max-w-3xl px-4 py-8 md:py-12">
       <nav className="mb-8 flex items-center gap-2 text-sm text-muted">
-        <Link
-          href="/#portfolio"
-          className="hover:text-accent transition"
-        >
+        <Link href="/#portfolio" className="hover:text-accent transition">
           Kembali ke Portofolio
         </Link>
         <span>/</span>
@@ -36,7 +32,6 @@ export default async function CaseStudyPage({
       {/* Hero Card */}
       <div className="mb-10 rounded-3xl border border-line bg-card-soft p-6 md:p-8 shadow-sm">
         <div className="flex items-center gap-2 mb-3">
-          <Icon name="Layout" size={16} className="text-accent" />
           <h1 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight">
             {cs.title}
           </h1>
@@ -52,20 +47,16 @@ export default async function CaseStudyPage({
         {/* Project Overview Card */}
         <section className="rounded-2xl border border-line bg-card-soft p-6 md:p-8 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
-            <Icon name="FileText" size={16} className="text-accent" />
             <h2 className="text-xl font-semibold text-foreground">
               Project Overview
             </h2>
           </div>
-          <p className="text-sm text-muted leading-relaxed">
-            {cs.overview}
-          </p>
+          <p className="text-sm text-muted leading-relaxed">{cs.overview}</p>
         </section>
 
         {/* The Problem Card */}
         <section className="rounded-2xl border border-line bg-card-soft p-6 md:p-8 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
-            <Icon name="AlertTriangle" size={16} className="text-accent" />
             <h2 className="text-xl font-semibold text-foreground">
               {cs.problem.title}
             </h2>
@@ -80,7 +71,6 @@ export default async function CaseStudyPage({
         {/* Solution Card */}
         <section className="rounded-2xl border border-line bg-card-soft p-6 md:p-8 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
-            <Icon name="Zap" size={16} className="text-accent" />
             <h2 className="text-xl font-semibold text-foreground">
               {cs.solution.title}
             </h2>
@@ -96,7 +86,6 @@ export default async function CaseStudyPage({
         {cs.capabilities && (
           <section className="rounded-2xl border border-line bg-card-soft p-6 md:p-8 shadow-sm">
             <div className="flex items-center gap-2 mb-4">
-              <Icon name="Rocket" size={16} className="text-accent" />
               <h2 className="text-xl font-semibold text-foreground">
                 {cs.capabilities.title}
               </h2>
@@ -112,7 +101,6 @@ export default async function CaseStudyPage({
         {/* Tech Stack Card */}
         <section className="rounded-2xl border border-line bg-card-soft p-6 md:p-8 shadow-sm">
           <div className="flex items-center gap-2 mb-6">
-            <Icon name="Database" size={16} className="text-accent" />
             <h2 className="text-xl font-semibold text-foreground">
               Technical Stack
             </h2>
@@ -142,7 +130,6 @@ export default async function CaseStudyPage({
         {/* Implementation Impact Card */}
         <section className="rounded-2xl border border-accent/25 bg-accent/5 p-6 md:p-8 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
-            <Icon name="Gauge" size={16} className="text-accent" />
             <h2 className="text-xl font-semibold text-foreground">
               Implementation Impact
             </h2>
@@ -155,7 +142,6 @@ export default async function CaseStudyPage({
         {/* Links Card */}
         <section className="rounded-2xl border border-line bg-card-soft p-6 md:p-8 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
-            <Icon name="ExternalLink" size={16} className="text-accent" />
             <h2 className="text-xl font-semibold text-foreground">
               Link & Referensi
             </h2>
@@ -170,7 +156,6 @@ export default async function CaseStudyPage({
                 className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-card px-3 py-1.5 text-xs font-semibold text-foreground transition hover:border-accent hover:text-accent hover:bg-accent/5"
               >
                 <span>{link.label}</span>
-                <Icon name="ExternalLink" size={12} />
               </a>
             ))}
           </div>

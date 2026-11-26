@@ -2,7 +2,6 @@ export type CaseStudy = {
   id: string;
   title: string;
   excerpt: string;
-  cover: string;
   overview: string;
   problem: {
     title: string;
@@ -35,8 +34,6 @@ export const caseStudies: CaseStudy[] = [
     title: "LearnBridge",
     excerpt:
       "Mastery-based practice exercise LMS for vocational high school students, featuring auto-grading, step-by-step prerequisite checkpoints, and structured progress tracking.",
-    cover:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80",
     overview:
       "LearnBridge is a mastery-based learning management platform designed specifically for vocational high school (SMK) students and educators. The platform addresses a common breakdown in technical education: students advancing into complex topics before fully grasping fundamental prerequisites.",
     problem: {
@@ -65,20 +62,50 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     techStack: {
-      frontend: ["Next.js 16 (App Router)", "React 19", "TypeScript", "Tailwind CSS v4"],
-      backend: ["NestJS", "Modular REST API", "JWT Authentication", "Bcrypt Password Hashing"],
+      frontend: [
+        "Next.js 16 (App Router)",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS v4",
+      ],
+      backend: [
+        "NestJS",
+        "Modular REST API",
+        "JWT Authentication",
+        "Bcrypt Password Hashing",
+      ],
       data: ["PostgreSQL", "Prisma ORM", "Relational Data Schemas"],
-      deploy: ["Jest Unit Testing", "Vercel (Frontend CI/CD)", "Railway (Backend Deployment)", "Swagger API Documentation"],
+      deploy: [
+        "Jest Unit Testing",
+        "Vercel (Frontend CI/CD)",
+        "Railway (Backend Deployment)",
+        "Swagger API Documentation",
+      ],
     },
     impact:
       "By enforcing structured foundational checkpoints and eliminating manual grading bottlenecks, LearnBridge allows teachers to focus on targeted student interventions rather than repetitive paperwork, while providing students with clear, confidence-building milestone progression.",
     links: [
       { label: "Live Demo", url: "https://www.learnbridge.fun/" },
-      { label: "API Docs", url: "https://crack-be-kevin12er-production.up.railway.app/api/docs" },
-      { label: "DB Schema", url: "https://dbdiagram.io/d/6a62dfbf067336e1dee4986f" },
-      { label: "PRD", url: "https://drive.google.com/file/d/1jmhUheUohZRcQgqp_sYDKkUnre-nWYr2/view?usp=drive_link" },
-      { label: "Frontend GitHub", url: "https://github.com/Kevin12er/crack-fe-Kevin12er.git" },
-      { label: "Backend GitHub", url: "https://github.com/Kevin12er/crack-be-Kevin12er.git" },
+      {
+        label: "API Docs",
+        url: "https://crack-be-kevin12er-production.up.railway.app/api/docs",
+      },
+      {
+        label: "DB Schema",
+        url: "https://dbdiagram.io/d/6a62dfbf067336e1dee4986f",
+      },
+      {
+        label: "PRD",
+        url: "https://drive.google.com/file/d/1jmhUheUohZRcQgqp_sYDKkUnre-nWYr2/view?usp=drive_link",
+      },
+      {
+        label: "Frontend GitHub",
+        url: "https://github.com/Kevin12er/crack-fe-Kevin12er.git",
+      },
+      {
+        label: "Backend GitHub",
+        url: "https://github.com/Kevin12er/crack-be-Kevin12er.git",
+      },
     ],
   },
   {
@@ -86,8 +113,6 @@ export const caseStudies: CaseStudy[] = [
     title: "RevoShop",
     excerpt:
       "Modern e-commerce storefront engineered with Next.js 16 and React 19, featuring zero-reload navigation, persistent shopping cart, and product management dashboard.",
-    cover:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f7a06d?w=800&q=80",
     overview:
       "RevoShop is a comprehensive, production-ready e-commerce web application developed with Next.js 16 and React 19. The application emphasizes fluid navigation, rapid item discovery, and reliable checkout preparation, delivering a shopping experience that feels as fast and responsive as a native application.",
     problem: {
@@ -116,16 +141,34 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     techStack: {
-      frontend: ["Next.js 16 (App Router)", "React 19 Server & Client Components", "Tailwind CSS v4", "React Icons"],
-      backend: ["Stateful Shopping Cart Engine", "Persistent Client-Side Storage", "Zero-Reload Router Transitions"],
-      data: ["RESTful Product Endpoints", "Categorized Product Recommendations"],
+      frontend: [
+        "Next.js 16 (App Router)",
+        "React 19 Server & Client Components",
+        "Tailwind CSS v4",
+        "React Icons",
+      ],
+      backend: [
+        "Stateful Shopping Cart Engine",
+        "Persistent Client-Side Storage",
+        "Zero-Reload Router Transitions",
+      ],
+      data: [
+        "RESTful Product Endpoints",
+        "Categorized Product Recommendations",
+      ],
       deploy: ["Administrative Inventory Panel"],
     },
     impact:
       "RevoShop delivers high-speed commerce UX by combining React 19 client components with Next.js 16 server-driven routing.",
     links: [
-      { label: "Live Demo", url: "https://milestone-3-kevin12er-ylzm.vercel.app/" },
-      { label: "GitHub", url: "https://github.com/Revou-FSSE-Feb26/milestone-3-Kevin12er.git" },
+      {
+        label: "Live Demo",
+        url: "https://milestone-3-kevin12er-ylzm.vercel.app/",
+      },
+      {
+        label: "GitHub",
+        url: "https://github.com/Revou-FSSE-Feb26/milestone-3-Kevin12er.git",
+      },
     ],
   },
   {
@@ -133,8 +176,6 @@ export const caseStudies: CaseStudy[] = [
     title: "RevoFun",
     excerpt:
       "Interactive collection of five web arcade games engineered with pure vanilla JavaScript, focusing on event-driven state coordination and zero-dependency performance.",
-    cover:
-      "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=800&q=80",
     overview:
       "RevoFun is an interactive browser-based arcade featuring five fully functional web games. Engineered purely with vanilla JavaScript, HTML5, and CSS3, the project was created to demonstrate deep mastery of core JavaScript fundamentals, browser event loops, DOM manipulation, and state coordination without relying on third-party UI libraries or heavy gaming engines.",
     problem: {
@@ -155,16 +196,34 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     techStack: {
-      frontend: ["Vanilla JavaScript (ES6+)", "Native DOM Event Architecture", "High-Resolution Timers"],
+      frontend: [
+        "Vanilla JavaScript (ES6+)",
+        "Native DOM Event Architecture",
+        "High-Resolution Timers",
+      ],
       backend: [],
-      data: ["HTML5 Semantic Structure", "CSS3 Grid & Flexbox", "Custom Theme Variables"],
-      deploy: ["Deterministic State Machines", "LocalStorage Score Tracking", "Responsive Coordinate Mapping"],
+      data: [
+        "HTML5 Semantic Structure",
+        "CSS3 Grid & Flexbox",
+        "Custom Theme Variables",
+      ],
+      deploy: [
+        "Deterministic State Machines",
+        "LocalStorage Score Tracking",
+        "Responsive Coordinate Mapping",
+      ],
     },
     impact:
       "Demonstrates that high-performance, engaging web experiences can be delivered with zero runtime dependencies through disciplined use of native browser APIs, clean event loops, and responsive CSS.",
     links: [
-      { label: "Live Demo", url: "https://revou-fsse-feb26.github.io/milestone-2-Kevin12er/" },
-      { label: "GitHub", url: "https://github.com/Revou-FSSE-Feb26/milestone-2-Kevin12er.git" },
+      {
+        label: "Live Demo",
+        url: "https://revou-fsse-feb26.github.io/milestone-2-Kevin12er/",
+      },
+      {
+        label: "GitHub",
+        url: "https://github.com/Revou-FSSE-Feb26/milestone-2-Kevin12er.git",
+      },
     ],
   },
 ];
