@@ -42,7 +42,7 @@ export default function Techstack() {
         {techStacks.map((tech) => (
           <div
             key={tech.name}
-            className="group flex items-center gap-3.5 rounded-xl border border-line bg-card p-4 transition-all duration-300 hover:border-accent/30 hover:bg-card-soft"
+            className="group flex items-center justify-center gap-3.5 rounded-xl border border-line bg-card p-4 transition-all duration-300 hover:border-accent/30 hover:bg-card-soft sm:justify-start"
           >
             <div className="grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-card-soft">
               <svg
@@ -55,7 +55,7 @@ export default function Techstack() {
                 <path d={tech.icon.path} />
               </svg>
             </div>
-            <p className="text-sm font-medium text-foreground transition-colors group-hover:text-accent">
+            <p className="hidden text-sm font-medium text-foreground transition-colors group-hover:text-accent sm:block">
               {tech.name}
             </p>
           </div>
