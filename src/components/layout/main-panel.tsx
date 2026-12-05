@@ -55,7 +55,7 @@ export default function MainPanel({ sections }: MainPanelProps) {
 
       <div className="mt-8">
         {sections[active] ?? (
-          <p className="text-muted">{active} segera hadir.</p>
+          <p className="text-muted">{active} coming soon.</p>
         )}
       </div>
     </div>

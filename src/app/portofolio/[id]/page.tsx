@@ -23,7 +23,7 @@ export default async function CaseStudyPage({
     <section className="mx-auto max-w-3xl px-4 py-8 md:py-12">
       <nav className="mb-8 flex items-center gap-2 text-sm text-muted">
         <Link href="/#portfolio" className="hover:text-accent transition">
-          Kembali ke Portofolio
+          Back to Portfolio
         </Link>
         <span>/</span>
         <span className="text-foreground">{cs.title}</span>
@@ -41,7 +41,7 @@ export default async function CaseStudyPage({
         </p>
       </div>
 
-      <SectionTitle>Studi Kasus</SectionTitle>
+      <SectionTitle>Case Study</SectionTitle>
 
       <div className="space-y-6">
         {/* Project Overview Card */}
@@ -111,7 +111,7 @@ export default async function CaseStudyPage({
                 key={category}
                 className="rounded-xl border border-line/50 bg-card p-4"
               >
-                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-accent">
+                <h3 className="mb-2 hidden sm:block text-xs font-semibold uppercase tracking-wider text-accent">
                   {category.charAt(0).toUpperCase() + category.slice(1)}
                 </h3>
                 <ul className="space-y-1 text-xs text-muted leading-relaxed">
@@ -143,7 +143,7 @@ export default async function CaseStudyPage({
         <section className="rounded-2xl border border-line bg-card-soft p-6 md:p-8 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
             <h2 className="text-xl font-semibold text-foreground">
-              Link & Referensi
+              Link & References
             </h2>
           </div>
           <div className="flex flex-wrap gap-3">

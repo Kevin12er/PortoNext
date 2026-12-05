@@ -53,4 +53,12 @@ export const projects: Project[] = [
     liveUrl: "https://revou-fsse-feb26.github.io/milestone-2-Kevin12er/",
     githubUrl: "https://github.com/Revou-FSSE-Feb26/milestone-2-Kevin12er",
   },
+  {
+    id: "expense-tracker-api",
+    title: "Expense-Tracker-API",
+    category: "REST API",
+    description: "The Expense Tracker API is a NestJS-based (TypeScript) REST API for recording financial transactions, managing categories and accounts, and handling user authentication. It uses a PostgreSQL database via Prisma ORM.",
+    tech: ["NestJS", "Prisma ORM", "Vitest"],
+    githubUrl: "https://github.com/Kevin12er/Expense-Tracker-API.git",
+  }
 ];

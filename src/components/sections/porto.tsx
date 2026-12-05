@@ -7,7 +7,7 @@ import Icon from "@/components/ui/Icon";
 export default function Portofolio() {
   return (
     <section>
-      <SectionTitle>Portofolio</SectionTitle>
+      <SectionTitle>Portfolio</SectionTitle>
       <p className="mt-3 text-sm text-muted md:text-base leading-relaxed">
         A selection of things I&apos;ve designed, built, and shipped.
       </p>
@@ -74,7 +74,7 @@ export default function Portofolio() {
                 href={`/portofolio/${project.id}`}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-card px-3 py-1.5 text-xs font-semibold text-foreground transition-all hover:border-accent/40 hover:text-accent"
               >
-                <span>Studi Kasus</span>
+                  <span>Case Study</span>
                 <Icon name="ExternalLink" size={12} />
               </a>
             </div>

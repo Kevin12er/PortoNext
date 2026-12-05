@@ -226,6 +226,62 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
   },
+  {
+    id: "expense-tracker-api",
+    title: "Expense Tracker REST API",
+    excerpt:
+      "A NestJS and TypeScript-based REST API for recording financial transactions, managing expense categories, handling multi-payment accounts, and implementing a JWT-based authentication system..",
+    overview:
+      "The Expense Tracker API is a backend service designed to facilitate structured financial record-keeping. Built using a modular architecture with NestJS v12 and Prisma ORM v7, and backed by PostgreSQL, the system provides strictly validated and secure CRUD endpoints for managing users, payment accounts, categories, and transaction history.",
+    problem: {
+      title: "Problems and Challenge",
+      points: [
+        "Manual recording of financial transactions is often unstructured, as it is difficult to separate sources of funds (cash, bank, or e-wallet) from categories of expenditure.",
+        "Strict input data validation is required on the server side to prevent inconsistencies in data relationships or invalid transaction amounts..",
+        "The security of user data access must be ensured through modern authentication mechanisms, without compromising request performance.",
+      ],
+    },
+    solution: {
+      title: "Architectural Solutions",
+      points: [
+        "Build a modular architecture using NestJS that cleanly separates Auth, Account, Categories, and Transactions domains.",
+        "Implement a relational database schema using PostgreSQL and Prisma ORM with PaymentMethod enum support (CASH, BANK, E_WALLET).",
+        "Secure endpoints with JWT Authentication Guard and password encryption using bcryptjs.",
+        "Enable global ValidationPipe with class-validator to ensure every DTO payload is validated and sanitized automatically.",
+      ],
+    },
+    capabilities: {
+      title: "Key Features",
+      points: [
+        "User Authentication: Secure registration and login using JSON Web Token (JWT) with 1-day expiry.",
+        "Multi-Account Management: Record various payment methods (Cash, Bank, E-Wallet) with optional account numbers.",
+        "Transaction Categorization: Manage unique expense categories for easier data grouping.",
+        "Relational Transaction Recording: CRUD operations for transactions automatically linked to category and related account data.",
+        "Automated Testing: Equipped with unit testing and end-to-end (E2E) testing using Vitest to maintain code reliability.",
+      ],
+    },
+    techStack: {
+      frontend: [], // This project is a pure Backend REST API service
+      backend: [
+        "NestJS v12",
+        "TypeScript",
+        "JWT Authentication",
+        "class-validator",
+        "bcryptjs",
+        "Vitest",
+      ],
+      data: ["PostgreSQL", "Prisma ORM v7", "@prisma/adapter-pg"],
+      deploy: [], // Deployment configuration not yet listed (such as Docker/cloud) in README
+    },
+    impact:
+      "Produces a standardized, secure, and easily integrable backend foundation for various frontend platforms (web and mobile) thanks to consistent RESTful structure and unit testing coverage using Vitest.",
+    links: [
+      {
+        label: "GitHub Repository",
+        url: "https://github.com/Kevin12er/Expense-Tracker-API",
+      },
+    ],
+  },
 ];
 
 export function getCaseStudy(id: string) {
