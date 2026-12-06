@@ -163,7 +163,7 @@ export const caseStudies: CaseStudy[] = [
     links: [
       {
         label: "Live Demo",
-        url: "https://milestone-3-kevin12er-ylzm.vercel.app/",
+        url: "https://milestone-3-kevin12er.vercel.app/",
       },
       {
         label: "GitHub",
