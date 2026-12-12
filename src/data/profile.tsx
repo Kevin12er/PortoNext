@@ -22,7 +22,7 @@ export type Profile = {
 
 export const profile: Profile = {
   name: "Kevin Langga",
-  role: "Junior Backend Developer",
+  role: "Junior Fullstack Engineer",
   contacts: [
     { label: "email", value: "kikoirfan45@gmail.com", icon: "Mail" },
     { label: "phone", value: "085842503952", icon: "Phone" },
@@ -48,3 +48,8 @@ export const profile: Profile = {
     "With hands-on experience building a fullstack application and a habit of learning by doing, I am ready to contribute to a team and grow quickly through real-world work.",
   ],
 };
+
+
+export function getContact(label: string) {
+  return profile.contacts.find((contact) => contact.label === label)?.value;
+}

@@ -1,7 +1,6 @@
-"use client";
-
+import Section from "@/components/ui/section";
 import SectionTitle from "@/components/ui/section-title";
-import Icon from "@/components/ui/Icon";
+import TextLink from "@/components/ui/text-link";
 
 const education = [
   {
@@ -53,84 +52,64 @@ const experiences = [
 
 export default function Resume() {
   return (
-    <section className="pb-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <SectionTitle>Resume</SectionTitle>
-        <a
-          href="/Kevin_ATS_CV.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-card px-4 py-2.5 text-xs font-semibold text-accent transition-all hover:border-accent/40 hover:bg-accent-soft md:text-sm"
-        >
-          <Icon name="FileText" size={16} />
-          <span>Resume (PDF)</span>
-          <Icon name="ExternalLink" size={14} />
-        </a>
+    <Section id="resume" labelledBy="resume-title" className="pt-20 md:pt-32">
+      <SectionTitle
+        id="resume-title"
+        note={
+          <>
+            The short version is in the{" "}
+            <TextLink href="/Kevin_ATS_CV.pdf">PDF resume</TextLink>.
+          </>
+        }
+      >
+        Resume
+      </SectionTitle>
+
+      <div className="mt-10 grid gap-4 md:grid-cols-[4fr_8fr] md:gap-20">
+        <h3 className="font-display text-2xl font-bold tracking-tight">
+          Education
+        </h3>
+        <ul className="border-b border-line">
+          {education.map((item) => (
+            <li
+              key={item.title}
+              className="grid gap-1 border-t border-line py-5 md:grid-cols-[8rem_1fr] md:gap-8"
+            >
+              <p className="text-muted">{item.period}</p>
+              <div>
+                <h4 className="font-medium text-foreground">{item.title}</h4>
+                <p className="mt-1 max-w-xl text-[15px] text-muted">
+                  {item.description}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-2">
-        {/* Education Column */}
-        <div className="rounded-3xl border border-line bg-card p-6 sm:p-8">
-          <h3 className="font-serif-display mb-6 text-xl font-medium text-foreground sm:text-2xl">
-            Education
-          </h3>
-
-          <div className="relative border-l border-line pl-6">
-            {education.map((item) => (
-              <div key={item.title} className="relative pb-8 last:pb-0">
-                <span className="absolute left-[-29px] top-1.5 size-3.5 rounded-full border-2 border-card bg-accent" />
-
-                <div className="rounded-2xl border border-line bg-card-soft p-5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">
-                    {item.period}
-                  </p>
-                  <h4 className="mt-2 font-serif-display text-lg font-medium leading-snug text-foreground">
-                    {item.title}
-                  </h4>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                    {item.description}
-                  </p>
-                </div>
+      <div className="mt-16 grid gap-4 md:grid-cols-[4fr_8fr] md:gap-20">
+        <h3 className="font-display text-2xl font-bold tracking-tight">
+          Experience
+        </h3>
+        <ul className="border-b border-line">
+          {experiences.map((item) => (
+            <li
+              key={item.title}
+              className="grid gap-1 border-t border-line py-5 md:grid-cols-[8rem_1fr] md:gap-8"
+            >
+              <p className="text-muted">{item.period}</p>
+              <div>
+                <h4 className="font-medium text-foreground">{item.title}</h4>
+                <ul className="mt-2 max-w-xl list-disc space-y-1 pl-5 text-[15px] text-muted marker:text-dim">
+                  {item.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Experience Column */}
-        <div className="rounded-3xl border border-line bg-card p-6 sm:p-8">
-          <h3 className="font-serif-display mb-6 text-xl font-medium text-foreground sm:text-2xl">
-            Experience
-          </h3>
-
-          <div className="relative border-l border-line pl-6">
-            {experiences.map((experience) => (
-              <div key={experience.title} className="relative pb-8 last:pb-0">
-                <span className="absolute left-[-29px] top-1.5 size-3.5 rounded-full border-2 border-card bg-accent" />
-
-                <div className="rounded-2xl border border-line bg-card-soft p-5">
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                    <h4 className="font-serif-display text-lg font-medium leading-snug text-foreground">
-                      {experience.title}
-                    </h4>
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-dim whitespace-nowrap">
-                      {experience.period}
-                    </span>
-                  </div>
-
-                  <ul className="mt-4 space-y-2.5 text-sm text-muted">
-                    {experience.points.map((point) => (
-                      <li key={point} className="relative pl-4 leading-relaxed">
-                        <span className="absolute left-0 top-[0.55rem] size-1.5 rounded-full bg-accent" />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </div>
-    </section>
+    </Section>
   );
 }

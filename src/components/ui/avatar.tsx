@@ -10,12 +10,12 @@ type AvatarProps = {
 export default function Avatar({
   src,
   alt,
-  width = 160,
-  height = 200,
+  width = 240,
+  height = 300,
 }: AvatarProps) {
   return (
     <div
-      className="overflow-hidden rounded-2xl border border-line bg-card-soft shadow-sm"
+      className="max-w-full overflow-hidden rounded-lg border border-line bg-card-soft"
       style={{ width, height }}
     >
       <Image
@@ -23,8 +23,7 @@ export default function Avatar({
         alt={alt}
         width={width}
         height={height}
-        className="size-full object-cover transition-transform duration-500 hover:scale-105"
-        priority
+        className="size-full object-cover"
       />
     </div>
   );

@@ -1,0 +1,32 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+type TextLinkProps = {
+  href: string;
+  children: ReactNode;
+};
+
+const styles =
+  "inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2";
+
+export default function TextLink({ href, children }: TextLinkProps) {
+  const isWeb = href.startsWith("http");
+
+  if (isWeb || href.startsWith("mailto:") || href.startsWith("tel:")) {
+    return (
+      <a
+        href={isWeb ? href.replace(/\.git$/, "") : href}
+        className={styles}
+        {...(isWeb && { target: "_blank", rel: "noopener noreferrer" })}
+      >
+        {children}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} className={styles}>
+      {children}
+    </Link>
+  );
+}

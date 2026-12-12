@@ -1,21 +1,23 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap");
 @import "tailwindcss";
 
 :root {
-  --background: #F8F6F2;
-  --card: #FFFFFF;
-  --card-soft: #F5EEE8;
-  --line: #DED8CE;
-  --line-soft: #E8E2D8;
-  --foreground: #252321;
-  --muted: #625B54;
-  --dim: #767068;
-  --accent: #B84A32;
-  --accent-soft: #FBEAE4;
-  --accent-foreground: #252321;
-  --radius: 16px;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  color-scheme: dark;
+  --background: #1b1511;
+  --card: #241c16;
+  --card-soft: #2b221b;
+  --line: #3b3027;
+  --line-soft: #30271f;
+  --foreground: #f0e6d6;
+  --muted: #b5a797;
+  --dim: #9a8d7e;
+  --accent: #93d19a;
+  --accent-soft: #243326;
+  --accent-foreground: #1b1511;
+  --radius: 8px;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
 @theme inline {
@@ -31,42 +33,38 @@
   --color-accent-soft: var(--accent-soft);
   --color-accent-foreground: var(--accent-foreground);
   --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
 }
 
-/* Subtle ambient backdrop */
+html {
+  background: var(--background);
+  scroll-padding-top: 5rem;
+}
+
+/* Smooth anchor scrolling, skipped for people who prefer less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Refined scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
-/* Text selection */
 ::selection {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-/* Serif display utility */
-.font-serif-display {
-  font-family: var(--font-serif);
-  font-feature-settings: "ss01" 1, "cv01" 1;
+  background: var(--accent);
+  color: var(--accent-foreground);
 }

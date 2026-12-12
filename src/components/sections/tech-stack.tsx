@@ -1,5 +1,4 @@
-"use client";
-
+import Section from "@/components/ui/section";
 import SectionTitle from "@/components/ui/section-title";
 import {
   siHtml5,
@@ -17,50 +16,76 @@ import {
   siJest,
 } from "simple-icons/icons";
 
-const techStacks = [
-  { name: "HTML", icon: siHtml5, color: "#E34F26" },
-  { name: "CSS", icon: siCss, color: "#1572B6" },
-  { name: "JavaScript", icon: siJavascript, color: "#F7DF1E" },
-  { name: "TypeScript", icon: siTypescript, color: "#3178C6" },
-  { name: "React", icon: siReact, color: "#61DAFB" },
-  { name: "Next.js", icon: siNextdotjs, color: "#000000" },
-  { name: "Tailwind CSS", icon: siTailwindcss, color: "#06B6D4" },
-  { name: "Node.js", icon: siNodedotjs, color: "#5FA04E" },
-  { name: "Nest.js", icon: siNestjs, color: "#E0234E" },
-  { name: "PostgreSQL", icon: siPostgresql, color: "#4169E1" },
-  { name: "Prisma ORM", icon: siPrisma, color: "#2BB0ED" },
-  { name: "Jest", icon: siJest, color: "#C21325" },
-  { name: "Postman", icon: siPostman, color: "#FF6C37" },
+// Ikon dibuat satu warna (currentColor) supaya tidak ada warna merek yang bentrok di tema gelap.
+const techGroups = [
+  {
+    group: "Frontend",
+    items: [
+      { name: "HTML", icon: siHtml5 },
+      { name: "CSS", icon: siCss },
+      { name: "JavaScript", icon: siJavascript },
+      { name: "TypeScript", icon: siTypescript },
+      { name: "React", icon: siReact },
+      { name: "Next.js", icon: siNextdotjs },
+      { name: "Tailwind CSS", icon: siTailwindcss },
+    ],
+  },
+  {
+    group: "Backend",
+    items: [
+      { name: "Node.js", icon: siNodedotjs },
+      { name: "Nest.js", icon: siNestjs },
+    ],
+  },
+  {
+    group: "Data",
+    items: [
+      { name: "PostgreSQL", icon: siPostgresql },
+      { name: "Prisma ORM", icon: siPrisma },
+    ],
+  },
+  {
+    group: "Testing",
+    items: [
+      { name: "Jest", icon: siJest },
+      { name: "Postman", icon: siPostman },
+    ],
+  },
 ];
 
 export default function Techstack() {
   return (
-    <section>
-      <SectionTitle>Tools</SectionTitle>
+    <Section id="stack" labelledBy="stack-title" className="pt-16 md:pt-24">
+      <SectionTitle id="stack-title" note="What I’ve actually shipped with.">
+        Stack
+      </SectionTitle>
 
-      <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-        {techStacks.map((tech) => (
+      <dl className="mt-6 border-b border-line">
+        {techGroups.map((group) => (
           <div
-            key={tech.name}
-            className="group flex items-center justify-center gap-3.5 rounded-xl border border-line bg-card p-4 transition-all duration-300 hover:border-accent/30 hover:bg-card-soft sm:justify-start"
+            key={group.group}
+            className="grid gap-2 border-t border-line py-5 md:grid-cols-[1fr_4fr] md:gap-8"
           >
-            <div className="grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-card-soft">
-              <svg
-                role="img"
-                viewBox="0 0 24 24"
-                className="size-5 transition-transform duration-300 group-hover:scale-110"
-                style={{ fill: tech.color }}
-                aria-label={tech.name}
-              >
-                <path d={tech.icon.path} />
-              </svg>
-            </div>
-            <p className="hidden text-sm font-medium text-foreground transition-colors group-hover:text-accent sm:block">
-              {tech.name}
-            </p>
+            <dt className="font-medium text-foreground">{group.group}</dt>
+            <dd className="m-0 flex flex-wrap gap-x-6 gap-y-2 text-muted">
+              {group.items.map((tech) => (
+                <span key={tech.name} className="inline-flex items-center gap-2">
+                  <svg
+                    role="img"
+                    viewBox="0 0 24 24"
+                    className="size-4 shrink-0"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d={tech.icon.path} />
+                  </svg>
+                  {tech.name}
+                </span>
+              ))}
+            </dd>
           </div>
         ))}
-      </div>
-    </section>
+      </dl>
+    </Section>
   );
 }

@@ -9,6 +9,8 @@ export type Project = {
   docsUrl?: string;
   schemaUrl?: string;
   prdUrl?: string;
+  problem?: string;
+  solution?: string;
 };
 
 export const projects: Project[] = [
@@ -27,6 +29,10 @@ export const projects: Project[] = [
       "Prisma ORM",
       "PostgreSQL",
     ],
+    problem:
+      "Students skip ahead without checking they understood the basics, and teachers can’t see which sub-topic caused the struggle.",
+    solution:
+      "A mandatory bridge checkpoint: each sub-module ends with an auto-graded quest that must be passed before the next chapter unlocks. Teachers get an analytics dashboard showing where a class is stuck.",
     liveUrl: "https://www.learnbridge.fun/",
     githubUrl: "https://github.com/Kevin12er/learnbridge",
     docsUrl: "https://crack-be-kevin12er-production.up.railway.app/api/docs",
