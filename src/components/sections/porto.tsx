@@ -1,5 +1,5 @@
 import FeaturedProject from "@/components/ui/featured-project";
-import ProjectRow from "@/components/ui/project-row";
+import ProjectCard from "@/components/ui/project-card";
 import Section from "@/components/ui/section";
 import SectionTitle from "@/components/ui/section-title";
 import { projects } from "@/data/portofolio";
@@ -18,11 +18,11 @@ export default function Portofolio() {
 
       <FeaturedProject project={featured} />
 
-      <ul className="mt-10 border-b border-line">
+      <div className="mt-8 grid gap-8 md:grid-cols-2">
         {others.map((project) => (
-          <ProjectRow key={project.id} project={project} />
+          <ProjectCard key={project.id} project={project} />
         ))}
-      </ul>
+      </div>
     </Section>
   );
 }
