@@ -1,49 +1,25 @@
-import Avatar from "@/components/ui/avatar";
 import Section from "@/components/ui/section";
-import ServiceCard from "@/components/ui/service-card";
-import { profile } from "@/data/profile";
-import { services } from "@/data/service";
 
 export default function About() {
   return (
-    <Section
-      id="about"
-      labelledBy="about-title"
-      className="pt-20 md:pt-32"
-    >
-      <div className="grid gap-10 border-t border-line pt-6 md:grid-cols-[4fr_7fr] md:gap-20">
-        <div className="min-w-0 self-start md:sticky md:top-28">
-          <h2
-            id="about-title"
-            className="font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl"
-          >
-            Before code, I packed coffee orders.
-          </h2>
-          <div className="mt-8">
-            <Avatar src="/images/profil.png" alt={`Portrait of ${profile.name}`} />
-          </div>
-        </div>
-
-        <div className="min-w-0 max-w-xl">
-          <div className="space-y-5">
-            {profile.about.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-
-          <h3 className="mt-14 font-display text-2xl font-bold tracking-tight">
-            What I can take on
-          </h3>
-          <ul className="mt-4 border-b border-line">
-            {services.map((service) => (
-              <ServiceCard
-                key={service.title}
-                title={service.title}
-                description={service.description}
-              />
-            ))}
-          </ul>
-        </div>
+    <Section id="about" title="About">
+      <div className="grid gap-5">
+        <p>
+          Before code, I packed coffee orders. It taught me attention to detail,
+          and I try to bring the same habit to every pull request.
+        </p>
+        <p>
+          I value honest self-assessment: I ask for help early and give
+          realistic progress updates. Building LearnBridge is where my skills
+          came together, from responsive, mobile-first interfaces to REST APIs
+          tested in Postman, and I’m ready to contribute to a team and keep
+          growing through real work.
+        </p>
+        <p className="text-muted">
+          I can take on REST API development, database modeling, authentication
+          and authorization, responsive web design, unit testing and
+          deployment.
+        </p>
       </div>
     </Section>
   );

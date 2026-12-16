@@ -1,45 +1,37 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=DM+Mono:wght@400&display=swap");
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  --background: #1b1511;
-  --card: #241c16;
-  --card-soft: #2b221b;
-  --line: #3b3027;
-  --line-soft: #30271f;
-  --foreground: #f0e6d6;
-  --muted: #b5a797;
-  --dim: #9a8d7e;
-  --accent: #93d19a;
-  --accent-soft: #243326;
-  --accent-foreground: #1b1511;
-  --radius: 8px;
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light dark;
+  --background: #fcfcfb;
+  --foreground: #111111;
+  --muted: #666666;
+  --line: #e0e0de;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* Monokrom: mode gelap tinggal membalik nilai netralnya */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f0f0e;
+    --foreground: #ececea;
+    --muted: #9a9a97;
+    --line: #2b2b29;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-soft: var(--card-soft);
-  --color-line: var(--line);
-  --color-line-soft: var(--line-soft);
   --color-muted: var(--muted);
-  --color-dim: var(--dim);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-foreground: var(--accent-foreground);
-  --font-sans: var(--font-sans);
-  --font-display: var(--font-display);
+  --color-line: var(--line);
+  --font-serif: var(--font-serif);
   --font-mono: var(--font-mono);
 }
 
 html {
   background: var(--background);
-  scroll-padding-top: 5rem;
 }
 
 /* Smooth anchor scrolling, skipped for people who prefer less motion */
@@ -52,19 +44,39 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+
+/* Daftar yang bisa dibuka-tutup (<details>): tanda + / − di kanan */
+.disclosure > summary {
+  list-style: none;
+}
+
+.disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure > summary::after {
+  content: "+";
+  margin-left: auto;
+  padding-left: 0.5rem;
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+.disclosure[open] > summary::after {
+  content: "\2212";
 }

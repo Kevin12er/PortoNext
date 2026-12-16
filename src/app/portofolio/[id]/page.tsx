@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCaseStudy, caseStudies } from "@/data/case-studies";
+import InfoRow from "@/components/ui/info-row";
+import Section from "@/components/ui/section";
 import TextLink from "@/components/ui/text-link";
 
 export function generateStaticParams() {
@@ -8,22 +10,16 @@ export function generateStaticParams() {
 }
 
 type PointListProps = {
-  title: string;
   points: string[];
 };
 
-function PointList({ title, points }: PointListProps) {
+function PointList({ points }: PointListProps) {
   return (
-    <section className="border-t border-line pt-6">
-      <h2 className="font-display text-2xl font-bold tracking-tight text-foreground">
-        {title}
-      </h2>
-      <ul className="mt-4 list-disc space-y-2.5 pl-5 text-muted marker:text-dim">
-        {points.map((point) => (
-          <li key={point}>{point}</li>
-        ))}
-      </ul>
-    </section>
+    <ul className="list-disc space-y-2 pl-5 text-[1.0625rem] text-muted marker:text-muted">
+      {points.map((point) => (
+        <li key={point}>{point}</li>
+      ))}
+    </ul>
   );
 }
 
@@ -40,78 +36,65 @@ export default async function CaseStudyPage({
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-10 md:py-16">
-      <nav className="mb-10 flex items-center gap-2 text-muted">
-        <Link href="/#projects" className="underline underline-offset-4">
+    <main>
+      <p className="mt-10 sm:mt-16">
+        <Link
+          href="/#projects"
+          className="inline-flex min-h-11 items-center text-muted underline decoration-1 underline-offset-4 hover:decoration-2"
+        >
           Back to Projects
         </Link>
-        <span aria-hidden="true">/</span>
-        <span className="text-foreground">{cs.title}</span>
-      </nav>
+      </p>
 
-      <h1 className="font-display text-5xl font-bold leading-[1.05] tracking-tight text-foreground md:text-6xl">
+      <h1 className="mt-4 text-[length:clamp(2.25rem,7vw,3.5rem)] font-normal leading-[1.08] tracking-[-0.02em]">
         {cs.title}
       </h1>
-      <p className="mt-5 max-w-xl text-lg text-muted">{cs.excerpt}</p>
+      <p className="mt-5 text-muted">{cs.excerpt}</p>
 
-      <div className="mt-14 space-y-12">
-        <section className="border-t border-line pt-6">
-          <h2 className="font-display text-2xl font-bold tracking-tight text-foreground">
-            Project Overview
-          </h2>
-          <p className="mt-4 text-muted">{cs.overview}</p>
-        </section>
+      <Section id="overview" title="Project Overview">
+        <p className="text-[1.0625rem]">{cs.overview}</p>
+      </Section>
 
-        <PointList title={cs.problem.title} points={cs.problem.points} />
-        <PointList title={cs.solution.title} points={cs.solution.points} />
-        {cs.capabilities && (
-          <PointList
-            title={cs.capabilities.title}
-            points={cs.capabilities.points}
-          />
-        )}
+      <Section id="problem" title={cs.problem.title}>
+        <PointList points={cs.problem.points} />
+      </Section>
 
-        <section className="border-t border-line pt-6">
-          <h2 className="font-display text-2xl font-bold tracking-tight text-foreground">
-            Technical Stack
-          </h2>
-          <dl className="mt-4 border-b border-line">
-            {Object.entries(cs.techStack).map(([category, items]) => (
-              <div
-                key={category}
-                className="grid gap-1 border-t border-line py-4 md:grid-cols-[8rem_1fr] md:gap-8"
-              >
-                <dt className="font-medium capitalize text-foreground">
-                  {category}
-                </dt>
-                <dd className="m-0 text-[15px] text-muted">
-                  {items.join(", ")}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+      <Section id="solution" title={cs.solution.title}>
+        <PointList points={cs.solution.points} />
+      </Section>
 
-        <section className="border-t border-line pt-6">
-          <h2 className="font-display text-2xl font-bold tracking-tight text-foreground">
-            Implementation Impact
-          </h2>
-          <p className="mt-4 text-muted">{cs.impact}</p>
-        </section>
+      {cs.capabilities && (
+        <Section id="capabilities" title={cs.capabilities.title}>
+          <PointList points={cs.capabilities.points} />
+        </Section>
+      )}
 
-        <section className="border-t border-line pt-6">
-          <h2 className="font-display text-2xl font-bold tracking-tight text-foreground">
-            Link & References
-          </h2>
-          <ul className="mt-2 flex flex-wrap gap-x-6">
-            {cs.links.map((link) => (
-              <li key={link.url}>
-                <TextLink href={link.url}>{link.label}</TextLink>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+      <Section id="tech" title="Technical Stack">
+        <dl className="border-b border-line">
+          {Object.entries(cs.techStack).map(([category, items]) => (
+            <InfoRow
+              key={category}
+              label={category.charAt(0).toUpperCase() + category.slice(1)}
+            >
+              {items.join(", ")}
+            </InfoRow>
+          ))}
+        </dl>
+      </Section>
+
+      <Section id="impact" title="Implementation Impact">
+        <p className="text-[1.0625rem]">{cs.impact}</p>
+      </Section>
+
+      <Section id="links" title="Link & References">
+        <p className="flex flex-wrap gap-x-6">
+          {cs.links.map((link) => (
+            <TextLink key={link.url} href={link.url}>
+              {link.label}
+            </TextLink>
+          ))}
+        </p>
+      </Section>
     </main>
   );
 }

@@ -10,20 +10,19 @@ type AvatarProps = {
 export default function Avatar({
   src,
   alt,
-  width = 240,
-  height = 300,
+  width = 224,
+  height = 280,
 }: AvatarProps) {
   return (
-    <div
-      className="max-w-full overflow-hidden rounded-lg border border-line bg-card-soft"
-      style={{ width, height }}
-    >
+    <div className="max-w-full overflow-hidden bg-line" style={{ width, height }}>
+      {/* Grayscale supaya foto ikut monokrom */}
       <Image
         src={src}
         alt={alt}
         width={width}
         height={height}
         className="size-full object-cover"
+        style={{ filter: "grayscale(1)" }}
       />
     </div>
   );

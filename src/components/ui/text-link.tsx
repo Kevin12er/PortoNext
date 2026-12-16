@@ -11,13 +11,22 @@ const styles =
 
 export default function TextLink({ href, children }: TextLinkProps) {
   const isWeb = href.startsWith("http");
+  // File statis (PDF) dan tautan mailto/tel dibuka sebagai <a> biasa, bukan navigasi Next.
+  const isPlain =
+    isWeb ||
+    href.startsWith("mailto:") ||
+    href.startsWith("tel:") ||
+    href.endsWith(".pdf");
 
-  if (isWeb || href.startsWith("mailto:") || href.startsWith("tel:")) {
+  if (isPlain) {
     return (
       <a
         href={isWeb ? href.replace(/\.git$/, "") : href}
         className={styles}
-        {...(isWeb && { target: "_blank", rel: "noopener noreferrer" })}
+        {...((isWeb || href.endsWith(".pdf")) && {
+          target: "_blank",
+          rel: "noopener noreferrer",
+        })}
       >
         {children}
       </a>

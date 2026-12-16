@@ -1,14 +1,13 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import ContactItem from "@/components/ui/contact-item";
+import Button from "@/components/ui/button";
 import Section from "@/components/ui/section";
-import SectionTitle from "@/components/ui/section-title";
 import TextLink from "@/components/ui/text-link";
 import { getContact, profile } from "@/data/profile";
 
 const fieldClass =
-  "w-full rounded-md border border-line bg-card px-4 py-3 text-base text-foreground outline-none focus:border-accent";
+  "w-full rounded-none border border-line bg-transparent px-3.5 py-3 text-[1.0625rem] text-foreground outline-none focus:border-foreground";
 
 export default function Contact() {
   const [status, setStatus] = useState("");
@@ -49,102 +48,88 @@ export default function Contact() {
   }
 
   return (
-    <Section id="contact" labelledBy="contact-title" className="pt-20 md:pt-32">
-      <SectionTitle
-        id="contact-title"
-        note="Email is the fastest way to reach me."
-      >
-        Contact
-      </SectionTitle>
-
+    <Section id="contact" title="Contact">
       {email && (
         <a
           href={`mailto:${email}`}
-          className="mt-8 inline-block font-display text-3xl font-bold leading-tight tracking-tight wrap-break-word underline decoration-1 underline-offset-8 hover:decoration-2 md:text-6xl"
+          className="inline-block text-[length:clamp(1.6rem,6.2vw,2.5rem)] font-medium leading-[1.15] tracking-[-0.02em] wrap-break-word underline decoration-1 underline-offset-[0.2em] hover:decoration-2"
         >
           {email}
         </a>
       )}
 
-      <div className="mt-14 grid gap-12 md:grid-cols-[5fr_6fr] md:gap-20">
-        <div className="min-w-0">
-          <ul className="border-b border-line">
-            {phone && (
-              <ContactItem
-                label="phone"
-                value={phone}
-                href={`tel:+62${phone.replace(/^0/, "")}`}
-              />
-            )}
-            {location && <ContactItem label="location" value={location} />}
-          </ul>
+      <p className="mt-3 text-muted">
+        Email is the fastest way to reach me.
+        {phone && (
+          <>
+            {" "}
+            <a
+              href={`tel:+62${phone.replace(/^0/, "")}`}
+              className="underline decoration-1 underline-offset-4"
+            >
+              {phone}
+            </a>
+          </>
+        )}
+        {location && `, ${location}.`}
+      </p>
 
-          <ul className="mt-6 flex flex-wrap gap-x-6">
-            {profile.socials.map((social) => (
-              <li key={social.name}>
-                <TextLink href={social.href}>{social.name}</TextLink>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <p className="mt-2 flex flex-wrap gap-x-6">
+        {profile.socials.map((social) => (
+          <TextLink key={social.name} href={social.href}>
+            {social.name}
+          </TextLink>
+        ))}
+      </p>
 
-        <form onSubmit={handleSubmit} className="grid min-w-0 gap-5">
-          <p className="max-w-md text-muted">
-            Have a project in mind, a question, or just want to say hi? Drop me
-            a message and I&apos;ll get back to you as soon as possible.
-          </p>
+      <div className="mt-8 border-t border-line pt-5">
+        <p className="mb-4 text-[1.1875rem] font-medium">
+          Or write a message here
+        </p>
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <label htmlFor="name" className="text-sm text-muted">
-                Name
-              </label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                placeholder="Your name"
-                required
-                className={fieldClass}
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label htmlFor="email" className="text-sm text-muted">
-                Email
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="you@example.com"
-                required
-                className={fieldClass}
-              />
-            </div>
+        <form onSubmit={handleSubmit} className="grid gap-4">
+          <div>
+            <label htmlFor="name" className="mb-1 block text-[15px] text-muted">
+              Name
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              className={fieldClass}
+            />
           </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor="message" className="text-sm text-muted">
+          <div>
+            <label htmlFor="email" className="mb-1 block text-[15px] text-muted">
+              Email
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              className={fieldClass}
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="message"
+              className="mb-1 block text-[15px] text-muted"
+            >
               Message
             </label>
             <textarea
               id="message"
               name="message"
-              placeholder="Write your message..."
-              required
               rows={5}
+              required
               className={`${fieldClass} resize-none`}
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <button
-              type="submit"
-              className="inline-flex min-h-11 items-center rounded-md bg-foreground px-6 font-medium text-background hover:bg-white"
-            >
-              Send message
-            </button>
-
+            <Button type="submit">Send message</Button>
             {status && (
               <p className="text-muted" role="status">
                 {status}
