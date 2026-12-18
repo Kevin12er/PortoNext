@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { type FormEvent, useState } from "react";
 import Button from "@/components/ui/button";
 import Section from "@/components/ui/section";
 import TextLink from "@/components/ui/text-link";
@@ -15,44 +15,29 @@ export default function Contact() {
   const phone = getContact("phone");
   const location = getContact("location");
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setStatus("Sending...");
-
     const form = event.currentTarget;
     const formData = new FormData(form);
+    formData.append("access_key", "40939a71-5b78-4bfa-ad39-25a80e0d3181");
 
-    formData.append(
-      "access_key",
-      process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "",
-    );
-    formData.append("subject", "New message from portfolio");
-    formData.append("from_name", "Portfolio Contact Form");
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: formData
+    });
 
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData,
-      });
-      const data = await response.json();
+    const data = await response.json();
+    setStatus(data.success ? "Success!" : "Error");
+    if (data.success) form.reset();
+  };
 
-      if (data.success) {
-        setStatus("Message sent successfully!");
-        form.reset();
-      } else {
-        setStatus("Something went wrong. Please try again.");
-      }
-    } catch {
-      setStatus("Something went wrong. Please try again.");
-    }
-  }
 
   return (
     <Section id="contact" title="Contact">
       {email && (
         <a
           href={`mailto:${email}`}
-          className="inline-block text-[length:clamp(1.6rem,6.2vw,2.5rem)] font-medium leading-[1.15] tracking-[-0.02em] wrap-break-word underline decoration-1 underline-offset-[0.2em] hover:decoration-2"
+          className="inline-block text-[clamp(1.6rem,6.2vw,2.5rem)] font-medium leading-[1.15] tracking-[-0.02em] wrap-break-word underline decoration-1 underline-offset-[0.2em] hover:decoration-2"
         >
           {email}
         </a>
@@ -87,7 +72,7 @@ export default function Contact() {
           Or write a message here
         </p>
 
-        <form onSubmit={handleSubmit} className="grid gap-4">
+        <form onSubmit={onSubmit} className="grid gap-4">
           <div>
             <label htmlFor="name" className="mb-1 block text-[15px] text-muted">
               Name
