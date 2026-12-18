@@ -23,14 +23,13 @@ export default function Contact() {
 
     const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
-      body: formData
+      body: formData,
     });
 
     const data = await response.json();
     setStatus(data.success ? "Success!" : "Error");
     if (data.success) form.reset();
   };
-
 
   return (
     <Section id="contact" title="Contact">
@@ -86,7 +85,10 @@ export default function Contact() {
             />
           </div>
           <div>
-            <label htmlFor="email" className="mb-1 block text-[15px] text-muted">
+            <label
+              htmlFor="email"
+              className="mb-1 block text-[15px] text-muted"
+            >
               Email
             </label>
             <input

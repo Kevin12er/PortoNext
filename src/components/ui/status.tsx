@@ -8,7 +8,7 @@ export default function Status({ live }: StatusProps) {
     <span className="inline-flex items-center gap-2 whitespace-nowrap text-[15px] text-muted">
       <span
         className={`size-2 rounded-full ${
-          live ? "bg-foreground" : "border-[1.5px] border-muted"
+          live ? "bg-emerald-400" : "border-[1.5px] border-muted"
         }`}
       />
       {live ? "Live" : "Repo only"}
