@@ -7,7 +7,7 @@ type TextLinkProps = {
 };
 
 const styles =
-  "inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2";
+  "inline-flex min-h-11 items-center underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent";
 
 export default function TextLink({ href, children }: TextLinkProps) {
   const isWeb = href.startsWith("http");

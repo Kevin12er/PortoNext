@@ -25,8 +25,6 @@ export const profile: Profile = {
   role: "Junior Fullstack Engineer",
   contacts: [
     { label: "email", value: "kikoirfan45@gmail.com", icon: "Mail" },
-    { label: "phone", value: "085842503952", icon: "Phone" },
-    { label: "birthday", value: "5 August 1997", icon: "Calendar" },
     { label: "location", value: "Yogyakarta, Indonesia", icon: "MapPin" },
   ],
   socials: [
@@ -35,11 +33,6 @@ export const profile: Profile = {
       name: "LinkedIn",
       href: "https://www.linkedin.com/in/kevin-langga-a0303a355/",
     },
-    {
-      name: "Instagram",
-      href: "https://www.instagram.com/eatbiscuits9?stkn=d2huczByM2tjb2tu@utm_source=gr",
-    },
-    { name: "TikTok", href: "https://www.tiktok.com/@hehehew07" },
   ],
   about: [
     "I am a junior fullstack engineer who values honest self-assessment and learning by building. This helps me grow quickly, ask for help early, and give realistic progress updates on real tasks.",

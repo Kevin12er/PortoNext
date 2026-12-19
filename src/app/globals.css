@@ -1,24 +1,38 @@
-@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=DM+Mono:wght@400&display=swap");
 @import "tailwindcss";
 
+/* Warm paper and ink. One accent (terracotta), used only at key moments. */
 :root {
   color-scheme: light dark;
-  --background: #fcfcfb;
-  --foreground: #111111;
-  --muted: #666666;
-  --line: #e0e0de;
+  --background: #f5f0e8;
+  --foreground: #1f1812;
+  --muted: #6f6458;
+  --line: #d9cfbf;
+  --accent: #a8461f;
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
-/* Monokrom: mode gelap tinggal membalik nilai netralnya */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f0f0e;
-    --foreground: #ececea;
-    --muted: #9a9a97;
-    --line: #2b2b29;
+  :root:not([data-theme="light"]) {
+    --background: #16110d;
+    --foreground: #efe7da;
+    --muted: #a89c8c;
+    --line: #342b22;
+    --accent: #e58b5a;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #16110d;
+  --foreground: #efe7da;
+  --muted: #a89c8c;
+  --line: #342b22;
+  --accent: #e58b5a;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 @theme inline {
@@ -26,15 +40,17 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-accent: var(--accent);
   --font-serif: var(--font-serif);
   --font-mono: var(--font-mono);
 }
 
 html {
   background: var(--background);
+  /* Never smaller than 16px, even if the browser default font size is set small. */
+  font-size: max(16px, 100%);
 }
 
-/* Smooth anchor scrolling, skipped for people who prefer less motion */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -51,7 +67,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -60,23 +76,49 @@ body {
   color: var(--background);
 }
 
-/* Daftar yang bisa dibuka-tutup (<details>): tanda + / − di kanan */
-.disclosure > summary {
-  list-style: none;
-}
-
-.disclosure > summary::-webkit-details-marker {
+/* Theme button label: shows the theme you will switch to */
+.theme-to-light {
   display: none;
 }
-
-.disclosure > summary::after {
-  content: "+";
-  margin-left: auto;
-  padding-left: 0.5rem;
-  font-family: var(--font-mono);
-  color: var(--muted);
+:root[data-theme="dark"] .theme-to-dark {
+  display: none;
+}
+:root[data-theme="dark"] .theme-to-light {
+  display: inline;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-to-dark {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .theme-to-light {
+    display: inline;
+  }
 }
 
-.disclosure[open] > summary::after {
+/* Project accordion marker: + closed, minus open */
+.project-marker::before {
+  content: "+";
+}
+details[open] .project-marker::before {
   content: "\2212";
+}
+
+/* Hero entrance, skipped for people who prefer less motion */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .rise-late {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.12s both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }

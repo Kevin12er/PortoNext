@@ -36,7 +36,7 @@ export default async function CaseStudyPage({
   }
 
   return (
-    <main>
+    <main className="max-w-3xl">
       <p className="mt-10 sm:mt-16">
         <Link
           href="/#projects"

@@ -2,6 +2,7 @@ export type Project = {
   id: string;
   title: string;
   category?: string;
+  image?: string;
   description: string;
   tech: string[];
   liveUrl?: string;
@@ -16,6 +17,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "learnbridge",
+    image: "/images/learnbridge.webp",
     title: "LearnBridge",
     category: "Fullstack Platform",
     description:
@@ -41,16 +43,18 @@ export const projects: Project[] = [
   },
   {
     id: "revoshop",
+    image: "/images/revoshop.webp",
     title: "RevoShop",
     category: "E-Commerce App",
     description:
-      "Full-stack e-commerce platform featuring product listings, detailed product views, shopping cart management, a dedicated dashboard for item updates, category-based related products, and seamless client-side navigation.",
+      "E-commerce platform featuring product listings, detailed product views, shopping cart management, a dedicated dashboard for item updates, category-based related products, and seamless client-side navigation.",
     tech: ["Next.js", "React", "Tailwind CSS", "React Icons"],
     liveUrl: "https://milestone-3-kevin12er-ylzm.vercel.app/",
     githubUrl: "https://github.com/Revou-FSSE-Feb26/milestone-3-Kevin12er",
   },
   {
     id: "revofun",
+    image: "/images/game.webp",
     title: "RevoFun",
     category: "Interactive Games",
     description:
@@ -64,7 +68,7 @@ export const projects: Project[] = [
     title: "Expense-Tracker-API",
     category: "REST API",
     description: "The Expense Tracker API is a NestJS-based (TypeScript) REST API for recording financial transactions, managing categories and accounts, and handling user authentication. It uses a PostgreSQL database via Prisma ORM.",
-    tech: ["NestJS", "Prisma ORM", "Vitest"],
+    tech: ["NestJS", "Prisma ORM", "PostgreSQL", "Vitest"],
     githubUrl: "https://github.com/Kevin12er/Expense-Tracker-API.git",
   }
 ];

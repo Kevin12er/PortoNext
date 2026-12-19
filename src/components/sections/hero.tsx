@@ -8,20 +8,30 @@ export default function Hero() {
   const role = profile.role.charAt(0) + profile.role.slice(1).toLowerCase();
 
   return (
-    <section aria-label="Introduction">
-      <h1 className="mt-14 text-[length:clamp(2.25rem,7vw,3.5rem)] font-normal leading-[1.08] tracking-[-0.02em] sm:mt-24">
+    <section
+      aria-label="Introduction"
+      className="pb-16 pt-14 sm:pb-24 sm:pt-28"
+    >
+      <h1 className="rise max-w-[16em] text-[length:clamp(2.7rem,8.4vw,6.4rem)] font-normal leading-[1.02] tracking-[-0.028em]">
         I build web apps from the endpoint to the{" "}
-        <em className="italic">interface.</em>
+        <em className="italic text-accent">interface.</em>
       </h1>
-      <p className="mt-6 text-muted">
-        {role} in {city}. Next.js and TypeScript on the front, NestJS, Prisma
-        and PostgreSQL behind it. Right now I’m building LearnBridge as part of
-        the RevoU Fullstack program.
-      </p>
-      <p className="mt-6 flex flex-wrap gap-x-7">
-        {email && <TextLink href={`mailto:${email}`}>{email}</TextLink>}
-        <TextLink href="/Kevin_ATS_CV.pdf">Resume (PDF)</TextLink>
-      </p>
+
+      <div className="mt-12 grid items-end gap-10 md:mt-[4.5rem] md:grid-cols-[1.5fr_1fr] md:gap-16">
+        <p className="rise-late max-w-[34rem] text-muted">
+          {role} in <span className="text-foreground">{city}</span>. Next.js
+          and TypeScript on the front, NestJS, Prisma and PostgreSQL behind it.
+          Right now I’m building LearnBridge as part of the RevoU Fullstack
+          program.
+        </p>
+        <div className="rise-late grid font-mono text-[13.5px] text-muted">
+          <span className="inline-flex min-h-11 items-center">
+            Open to junior fullstack roles
+          </span>
+          {email && <TextLink href={`mailto:${email}`}>{email}</TextLink>}
+          <TextLink href="/Kevin_ATS_CV.pdf">Resume (PDF)</TextLink>
+        </div>
+      </div>
     </section>
   );
 }
