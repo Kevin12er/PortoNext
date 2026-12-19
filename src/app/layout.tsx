@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <div
           id="top"
-          className="mx-auto w-full max-w-5xl px-5 pb-12 pt-6 sm:px-8 sm:pt-12"
+          className="mx-auto w-full max-w-3xl px-5 pb-12 pt-6 sm:px-8 sm:pt-12"
         >
           <Header />
           {children}
