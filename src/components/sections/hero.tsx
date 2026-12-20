@@ -18,7 +18,7 @@ export default function Hero() {
       </h1>
 
       <div className="mt-12 grid items-end gap-10 md:mt-[4.5rem] md:grid-cols-[1.5fr_1fr] md:gap-16">
-        <p className="rise-late max-w-[34rem] text-muted">
+        <p className="rise-late max-w-136 text-muted">
           {role} in <span className="text-foreground">{city}</span>. Next.js
           and TypeScript on the front, NestJS, Prisma and PostgreSQL behind it.
           Right now I’m building LearnBridge as part of the RevoU Fullstack

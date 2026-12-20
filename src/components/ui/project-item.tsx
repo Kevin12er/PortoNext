@@ -61,9 +61,9 @@ export default function ProjectItem({
         }`}
       >
         {project.image && (
-          <div className="self-start overflow-hidden rounded-[4px] border border-line">
+          <div className="self-start overflow-hidden rounded-sm border border-line">
             {host && (
-              <p className="truncate border-b border-line px-3.5 py-2 font-mono text-[12.5px] text-muted">
+              <p className="truncate text-center border-b border-line px-3.5 py-2 font-mono text-[12.5px] text-muted">
                 {host}
               </p>
             )}
@@ -78,12 +78,21 @@ export default function ProjectItem({
           </div>
         )}
 
-        <div className="max-w-[40rem]">
+        <div className="max-w-160">
           <p>{truncate(intro, 240)}</p>
 
           <dl className="mt-6">
             <dt className="font-mono text-[13.5px] text-muted">Stack</dt>
-            <dd className="m-0 text-[1.05rem]">{project.tech.join(", ")}</dd>
+            <dd className="m-0 text-[1.05rem] flex flex-wrap gap-2">
+              {project.tech.map((tech, i) => (
+                <span
+                  key={i}
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-[11px] font-mono text-muted border border-[var(--line)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </dd>
           </dl>
 
           <div className="mt-4 flex flex-wrap gap-x-6 text-base">

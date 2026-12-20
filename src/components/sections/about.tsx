@@ -8,7 +8,7 @@ export default function About() {
         taught me attention to detail, and I bring the same habit to every pull
         request.
       </p>
-      <div className="grid max-w-[38rem] gap-4 text-muted">
+      <div className="grid max-w-152 gap-4 text-muted">
         <p>
           I value honest self-assessment: I ask for help early and give
           realistic progress updates. Building LearnBridge is where my skills
