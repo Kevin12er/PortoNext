@@ -17,7 +17,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "learnbridge",
-    image: "/images/learnbridge.webp",
+    image: "/images/learningbridge.png",
     title: "LearnBridge",
     category: "Fullstack Platform",
     description:
