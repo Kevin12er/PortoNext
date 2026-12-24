@@ -282,6 +282,66 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
   },
+
+  {
+    id: "werent",
+  title: "WeRent — Rental Marketplace",
+  excerpt:
+    "A collaborative rental marketplace project focused on product fitting insights, review aggregation, and real-time updates.",
+
+  overview:
+    "WeRent is a rental marketplace application developed as part of RevoU's PRD Implementation Project. Working in a cross-functional team, I contributed as a Backend Lead, focusing on review summary APIs, fitting distribution logic, and real-time review updates.",
+
+  problem: {
+    title: "The Problem",
+    points: [
+      "Users need clear fitting insights before deciding to rent a product.",
+      "Review counts and fitting distributions need to be calculated accurately.",
+      "Users need updated review information without manually refreshing the page."
+    ]
+  },
+
+  solution: {
+    title: "The Solution",
+    points: [
+      "Developed RESTful APIs to provide product review summaries.",
+      "Implemented fitting aggregation using the Largest Remainder Method to ensure percentage distributions total exactly 100%.",
+      "Implemented Server-Sent Events (SSE) to notify clients when review data changes.",
+      "Collaborated with frontend developers to align API contracts and response structures."
+    ]
+  },
+
+  capabilities: {
+    title: "Key Contributions",
+    points: [
+      "Review count aggregation.",
+      "Fitting distribution and overall fitting calculation.",
+      "Real-time review update notifications using SSE.",
+      "API validation, error handling, and testing."
+    ]
+  },
+
+  techStack: {
+    frontend: ["Next.js", "React", "TypeScript"],
+    backend: ["NestJS", "TypeScript"],
+    data: ["Prisma ORM", "PostgreSQL"],
+    deploy: ["Vercel"]
+  },
+
+  impact:
+    "Delivered backend functionality that helps users understand product fitting through aggregated review data and receive timely updates when review information changes.",
+
+  links: [
+    {
+      label: "Live Demo",
+      url: "https://we-rent-frontend-pi.vercel.app/products/00000000-0000-4000-a000-000000000004"
+    },
+    {
+      label: "Backend Repository",
+      url: "https://github.com/Kijang-Lari/We-Rent-Backend"
+    }
+  ]
+  }
 ];
 
 export function getCaseStudy(id: string) {
