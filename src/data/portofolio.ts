@@ -70,5 +70,25 @@ export const projects: Project[] = [
     description: "The Expense Tracker API is a NestJS-based (TypeScript) REST API for recording financial transactions, managing categories and accounts, and handling user authentication. It uses a PostgreSQL database via Prisma ORM.",
     tech: ["NestJS", "Prisma ORM", "PostgreSQL", "Vitest"],
     githubUrl: "https://github.com/Kevin12er/Expense-Tracker-API.git",
+  },
+  {
+    id: "werent",
+    image:"/images/werent.png",
+    title: "WeRent",
+    category: "Backend Development | Team Project",
+    description:  "A rental marketplace developed as part of RevoU's PRD Implementation Project. Contributed as Backend Lead, focusing on review summary APIs, fitting aggregation, and real-time updates.",
+    tech: [
+      "Next.js",
+      "React",
+      "Typescript",
+      "NESTJS",
+      "Prisma ORM",
+      "PostgreSQL",
+      "Server-Sent Events"
+    ],
+    liveUrl: "https://we-rent-frontend-pi.vercel.app/products/00000000-0000-4000-a000-000000000004",
+    githubUrl: "https://github.com/Kijang-Lari/We-Rent-Backend",
+    problem: "Users need fitting information based on product reviews to help them make rental decisions.",
+     solution: "Developed backend APIs to aggregate review counts and fitting distributions, with SSE notifications for review updates."
   }
 ];
