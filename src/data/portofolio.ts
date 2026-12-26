@@ -90,5 +90,22 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Kijang-Lari/We-Rent-Backend",
     problem: "Users need fitting information based on product reviews to help them make rental decisions.",
      solution: "Developed backend APIs to aggregate review counts and fitting distributions, with SSE notifications for review updates."
-  }
+  },
+  {
+    id: "Indonesian-Error-Explainer",
+    title: "Indonesian Programming Error Explainer",
+    category: "Open Source / Developer Tools",
+    description:
+    "An Indonesian-first TypeScript error explanation engine that helps beginner developers understand compiler errors through simple, contextual, and educational explanations.",
+    tech: [
+    "TypeScript",
+    "Node.js",
+    "TypeScript Compiler API",
+    "JSON",
+    "Node.js Test Runner"
+  ],
+  githubUrl: "https://github.com/Kevin12er/indonesian-error-explainer",
+  problem: "Beginner developers often struggle to understand technical TypeScript compiler messages. Existing error messages do not always explain the underlying programming concepts, making it difficult for beginners to learn how to debug independently",
+  solution: "Built a modular, rule-based TypeScript error explanation engine that collects compiler diagnostics and matches them with a structured knowledge base. It provides Indonesian explanations, possible causes, related programming concepts, and debugging hints. Developed through extensive collaboration with ChatGPT (GPT by OpenAI), which supported architecture exploration, technical problem-solving, debugging, implementation discussions, and test development. The resulting engine runs locally without external AI APIs."
+  },
 ];

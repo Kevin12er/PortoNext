@@ -285,63 +285,114 @@ export const caseStudies: CaseStudy[] = [
 
   {
     id: "werent",
-  title: "WeRent — Rental Marketplace",
-  excerpt:
-    "A collaborative rental marketplace project focused on product fitting insights, review aggregation, and real-time updates.",
+    title: "WeRent — Rental Marketplace",
+    excerpt:
+      "A collaborative rental marketplace project focused on product fitting insights, review aggregation, and real-time updates.",
 
-  overview:
-    "WeRent is a rental marketplace application developed as part of RevoU's PRD Implementation Project. Working in a cross-functional team, I contributed as a Backend Lead, focusing on review summary APIs, fitting distribution logic, and real-time review updates.",
+    overview:
+      "WeRent is a rental marketplace application developed as part of RevoU's PRD Implementation Project. Working in a cross-functional team, I contributed as a Backend Lead, focusing on review summary APIs, fitting distribution logic, and real-time review updates.",
 
-  problem: {
-    title: "The Problem",
-    points: [
-      "Users need clear fitting insights before deciding to rent a product.",
-      "Review counts and fitting distributions need to be calculated accurately.",
-      "Users need updated review information without manually refreshing the page."
-    ]
-  },
-
-  solution: {
-    title: "The Solution",
-    points: [
-      "Developed RESTful APIs to provide product review summaries.",
-      "Implemented fitting aggregation using the Largest Remainder Method to ensure percentage distributions total exactly 100%.",
-      "Implemented Server-Sent Events (SSE) to notify clients when review data changes.",
-      "Collaborated with frontend developers to align API contracts and response structures."
-    ]
-  },
-
-  capabilities: {
-    title: "Key Contributions",
-    points: [
-      "Review count aggregation.",
-      "Fitting distribution and overall fitting calculation.",
-      "Real-time review update notifications using SSE.",
-      "API validation, error handling, and testing."
-    ]
-  },
-
-  techStack: {
-    frontend: ["Next.js", "React", "TypeScript"],
-    backend: ["NestJS", "TypeScript"],
-    data: ["Prisma ORM", "PostgreSQL"],
-    deploy: ["Vercel"]
-  },
-
-  impact:
-    "Delivered backend functionality that helps users understand product fitting through aggregated review data and receive timely updates when review information changes.",
-
-  links: [
-    {
-      label: "Live Demo",
-      url: "https://we-rent-frontend-pi.vercel.app/products/00000000-0000-4000-a000-000000000004"
+    problem: {
+      title: "The Problem",
+      points: [
+        "Users need clear fitting insights before deciding to rent a product.",
+        "Review counts and fitting distributions need to be calculated accurately.",
+        "Users need updated review information without manually refreshing the page.",
+      ],
     },
-    {
-      label: "Backend Repository",
-      url: "https://github.com/Kijang-Lari/We-Rent-Backend"
-    }
-  ]
-  }
+
+    solution: {
+      title: "The Solution",
+      points: [
+        "Developed RESTful APIs to provide product review summaries.",
+        "Implemented fitting aggregation using the Largest Remainder Method to ensure percentage distributions total exactly 100%.",
+        "Implemented Server-Sent Events (SSE) to notify clients when review data changes.",
+        "Collaborated with frontend developers to align API contracts and response structures.",
+      ],
+    },
+
+    capabilities: {
+      title: "Key Contributions",
+      points: [
+        "Review count aggregation.",
+        "Fitting distribution and overall fitting calculation.",
+        "Real-time review update notifications using SSE.",
+        "API validation, error handling, and testing.",
+      ],
+    },
+
+    techStack: {
+      frontend: ["Next.js", "React", "TypeScript"],
+      backend: ["NestJS", "TypeScript"],
+      data: ["Prisma ORM", "PostgreSQL"],
+      deploy: ["Vercel"],
+    },
+
+    impact:
+      "Delivered backend functionality that helps users understand product fitting through aggregated review data and receive timely updates when review information changes.",
+
+    links: [
+      {
+        label: "Live Demo",
+        url: "https://we-rent-frontend-pi.vercel.app/products/00000000-0000-4000-a000-000000000004",
+      },
+      {
+        label: "Backend Repository",
+        url: "https://github.com/Kijang-Lari/We-Rent-Backend",
+      },
+    ],
+  },
+  {
+    id: "indonesian-error-explainer",
+    title: "Indonesian Programming Error Explainer",
+    excerpt:
+      "An open-source TypeScript error explanation engine that helps beginner developers understand programming errors through simple Indonesian explanations.",
+    overview:
+      "Developed an Indonesian-first TypeScript error explanation engine designed to help beginner developers understand compiler errors instead of simply providing automatic fixes. The project uses TypeScript Compiler API, a rule-based knowledge base, and a modular architecture to collect, recognize, and explain programming diagnostics locally.",
+    problem: {
+      title: "The Problem",
+      points: [
+        "Beginner developers often struggle to understand technical TypeScript compiler messages, especially when learning programming concepts in a second language.",
+        "Existing development workflows can expose error messages without providing beginner-friendly explanations of the underlying programming concepts.",
+        "Automatically fixing errors does not always help beginners understand why their code failed or how to debug similar problems independently.",
+      ],
+    },
+    solution: {
+      title: "The Solution",
+      points: [
+        "Built a TypeScript error explanation engine that collects compiler diagnostics and matches them against a structured, rule-based knowledge base.",
+        "Created Indonesian explanations covering error summaries, possible causes, related programming concepts, and debugging hints.",
+        "Implemented diagnostic location handling to identify the source file, line, column, and relevant code range when available.",
+        "Designed an unknown-error fallback to avoid providing misleading explanations for unsupported diagnostics.",
+        "Designed the core engine independently from editor integrations, allowing future CLI and VS Code Extension development.",
+      ],
+    },
+    capabilities: {
+      title: "Engineering & AI Collaboration",
+      points: [
+        "Developed through intensive human-AI collaboration with ChatGPT (GPT by OpenAI), using AI as an active engineering partner throughout the development lifecycle.",
+        "Used AI to explore architectural approaches, break down technical requirements, reason about TypeScript Compiler API integration, and evaluate implementation decisions.",
+        "Collaborated with AI to investigate debugging issues, review code structure, refine technical explanations, and develop test scenarios.",
+        "Used iterative AI-assisted development to accelerate learning, problem-solving, documentation, and implementation while retaining human ownership of technical decisions.",
+        "Maintained a transparent development process by documenting AI contributions and distinguishing AI assistance from the product's actual runtime functionality.",
+        "Implemented automated tests and package smoke tests to validate the engine and verify that its public package exports can be imported.",
+      ],
+    },
+    techStack: {
+      frontend: [],
+      backend: ["Node.js", "TypeScript", "TypeScript Compiler API"],
+      data: ["Rule-Based Knowledge Base", "JSON"],
+      deploy: ["npm Package Build", "GitHub", "Node.js Test Runner"],
+    },
+    impact:
+      "Established a working foundation for an Indonesian-first programming error explanation tool while demonstrating AI-assisted software engineering in practice. The project combines human technical direction with AI-assisted architecture exploration, debugging, implementation support, and testing. It also provides a reusable foundation for future CLI and VS Code integrations, with the core principle of helping developers understand errors rather than replacing their debugging process.",
+    links: [
+      {
+        label: "GitHub Repository",
+        url: "https://github.com/Kevin12er/indonesian-error-explainer",
+      },
+    ],
+  },
 ];
 
 export function getCaseStudy(id: string) {
