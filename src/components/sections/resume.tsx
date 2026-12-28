@@ -15,10 +15,10 @@ const timeline = [
     period: "2016 — 2021",
     description: "Yogyakarta",
   },
-  { title: "J&T Warehouse", period: "2022 — 2024" },
+  { title: "J&T Warehouse", period: "2022 — 2025" },
   { title: "Space Roastery", period: "2021 — 2022" },
   {
-    title: "Teacher internship",
+    title: "Teacher Internship",
     period: "2020 — 2021",
     description: "SMP N 2 Sewon, Bantul, Yogyakarta",
   },
