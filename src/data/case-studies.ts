@@ -391,6 +391,10 @@ export const caseStudies: CaseStudy[] = [
         label: "GitHub Repository",
         url: "https://github.com/Kevin12er/indonesian-error-explainer",
       },
+      {
+        label: "PRD V.0.1",
+        url: "https://drive.google.com/file/d/1fq4YsnerTKXmkv5opQVFkI47LBOzEqJX/view?usp=sharing"
+      }
     ],
   },
 ];

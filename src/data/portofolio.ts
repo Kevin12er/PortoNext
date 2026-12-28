@@ -111,6 +111,7 @@ export const projects: Project[] = [
       "Node.js Test Runner",
     ],
     githubUrl: "https://github.com/Kevin12er/indonesian-error-explainer",
+    prdUrl: "https://drive.google.com/file/d/1fq4YsnerTKXmkv5opQVFkI47LBOzEqJX/view?usp=sharing",
     problem:
       "Beginner developers often struggle to understand technical TypeScript compiler messages. Existing error messages do not always explain the underlying programming concepts, making it difficult for beginners to learn how to debug independently",
     solution:
