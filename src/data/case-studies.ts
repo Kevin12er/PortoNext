@@ -172,7 +172,7 @@ export const caseStudies: CaseStudy[] = [
     links: [
       {
         label: "Live Demo",
-        url: "https://qa-forum-frontend-dx1ltppp1-kevin12ers-projects.vercel.app/",
+        url: "https://qa-forum-frontend.vercel.app/",
       },
       {
         label: "GitHub Repository",
