@@ -108,6 +108,83 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
   },
+
+  {
+    id: "qa-forum-api",
+    title: "QA Forum API",
+    excerpt:
+      "A learning project to explore backend development, REST API design, database relationships, authentication, and deployment with AI-assisted development.",
+
+    overview:
+      "QA Forum is a simple question-and-answer forum project built as part of my journey in learning backend development. I focused mainly on building the backend API using NestJS, TypeScript, Prisma, and PostgreSQL. The frontend was developed with AI assistance, allowing me to focus more on understanding backend concepts, implementing features, and connecting the application.",
+
+    problem: {
+      title: "Learning Challenges",
+      points: [
+        "Understanding how to structure a backend application using NestJS.",
+        "Learning how authentication and authorization work in a real application.",
+        "Managing relationships between users, threads, and comments in a relational database.",
+        "Understanding how frontend applications communicate with backend APIs.",
+      ],
+    },
+
+    solution: {
+      title: "What I Built",
+      points: [
+        "Developed REST API endpoints for managing threads and comments.",
+        "Implemented JWT authentication and ownership-based authorization.",
+        "Used Prisma ORM to manage PostgreSQL database relationships and queries.",
+        "Added DTO validation, centralized exception handling, and standardized API responses.",
+        "Documented API endpoints using Swagger.",
+        "Deployed the backend API to a VPS and connected it to a PostgreSQL database.",
+      ],
+    },
+
+    capabilities: {
+      title: "Key Features",
+      points: [
+        "User authentication using JWT.",
+        "Create, read, update, and delete discussion threads.",
+        "Create and retrieve comments on threads.",
+        "Thread ownership validation for update and delete operations.",
+        "Request validation and consistent error responses.",
+        "API documentation through Swagger.",
+      ],
+    },
+
+    techStack: {
+      frontend: ["React", "TypeScript", "Vite", "AI-assisted development"],
+      backend: [
+        "NestJS",
+        "TypeScript",
+        "Prisma ORM",
+        "JWT",
+        "Vitest",
+        "Swagger",
+      ],
+      data: ["PostgreSQL"],
+      deploy: ["Vercel", "VPS", "Nginx"],
+    },
+
+    impact:
+      "This project helped me gain practical experience in backend development, especially in understanding API architecture, authentication, database relationships, validation, and deployment. I also learned how to use AI as a development assistant while reviewing, testing, and understanding the code rather than treating it as a replacement for learning. The frontend was primarily AI-generated, while my main development focus was the backend.",
+
+    links: [
+      {
+        label: "Live Demo",
+        url: "https://qa-forum-frontend-dx1ltppp1-kevin12ers-projects.vercel.app/",
+      },
+      {
+        label: "GitHub Repository",
+        url: "https://github.com/Kevin12er/qa-forum-api",
+      },
+      {
+        label: "API Documentation",
+        url: "https://qa-api.learnbridge.fun/api/docs",
+      },
+    ],
+  },
+
   {
     id: "revoshop",
     title: "RevoShop",
@@ -393,8 +470,8 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         label: "PRD V.0.1",
-        url: "https://drive.google.com/file/d/1fq4YsnerTKXmkv5opQVFkI47LBOzEqJX/view?usp=sharing"
-      }
+        url: "https://drive.google.com/file/d/1fq4YsnerTKXmkv5opQVFkI47LBOzEqJX/view?usp=sharing",
+      },
     ],
   },
 ];

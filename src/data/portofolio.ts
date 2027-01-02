@@ -7,6 +7,8 @@ export type Project = {
   tech: string[];
   liveUrl?: string;
   githubUrl?: string;
+  frontend?: string;
+  backend?: string;
   docsUrl?: string;
   schemaUrl?: string;
   prdUrl?: string;
@@ -41,6 +43,33 @@ export const projects: Project[] = [
     schemaUrl: "https://dbdiagram.io/d/6a62dfbf067336e1dee4986f",
     prdUrl:
       "https://drive.google.com/file/d/1jmhUheUohZRcQgqp_sYDKkUnre-nWYr2/view?usp=drive_link",
+  },
+
+  {
+    id: "qa-forum-api",
+    image: "/images/qa-forum.png",
+    title: "QA Forum API",
+    category: "Fullstack Platform",
+    description:
+      "A RESTful API for a question-and-answer forum platform, built with NestJS and PostgreSQL. Features include authentication, thread and comment management, ownership-based authorization, request validation, and standardized API responses.",
+    tech: [
+      "Vite",
+      "React 19",
+      "React Router 7",
+      "CSS",
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Vitest",
+      "Swagger",
+      "JWT",
+    ],
+    liveUrl: "https://qa-forum-frontend.vercel.app/",
+    frontend: "https://github.com/Kevin12er/qa-forum-frontend.git",
+    backend: "https://github.com/Kevin12er/qa-forum-api.git",
+    prdUrl:
+      "https://drive.google.com/file/d/1DbQi_hLloUBNpyzbUZLrYEPIWUF2t8YD/view?usp=sharing",
   },
   {
     id: "revoshop",
@@ -111,7 +140,8 @@ export const projects: Project[] = [
       "Node.js Test Runner",
     ],
     githubUrl: "https://github.com/Kevin12er/indonesian-error-explainer",
-    prdUrl: "https://drive.google.com/file/d/1fq4YsnerTKXmkv5opQVFkI47LBOzEqJX/view?usp=sharing",
+    prdUrl:
+      "https://drive.google.com/file/d/1fq4YsnerTKXmkv5opQVFkI47LBOzEqJX/view?usp=sharing",
     problem:
       "Beginner developers often struggle to understand technical TypeScript compiler messages. Existing error messages do not always explain the underlying programming concepts, making it difficult for beginners to learn how to debug independently",
     solution:
